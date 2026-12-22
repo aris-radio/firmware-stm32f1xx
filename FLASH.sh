@@ -1,28 +1,6 @@
-# Replace values with your own
-# uart usb swd or default (STM32CUBEPROGRAMMER)
-FLASH=swd
-USB=/dev/ttyUSB0
-RATE=9600
-
-# if exist parameter, use it
-if [ -n "$1" ]; then
-    FLASH=$1
-fi
-
-if [ -n "$2" ]; then
-    USB=$2
-fi
-
-if [ -n "$3" ]; then
-    RATE=$3
-fi
-
-# help
-if [ "$1" == "help" ]; then
-    echo "Usage: ./FLASH.sh [FLASH] [USB] [RATE]"
-    echo "Example: ./FLASH.sh st-flash /dev/ttyUSB0 9600"
-    echo "Please start flashing the STM32 with a lower baud rate and then switch to a higher baud rate. Otherwise, the call will fail"
-    exit 0
-fi
-
-make flash FLASH=$FLASH USB=$USB RATE=$RATE
+#!/bin/bash
+# ./FLASH.sh [swd|uart|usb|cube] [port] [baud rate]
+#   swd   ST-Link with st-flash      uart  ROM bootloader with stm32flash (BOOT0 high, then reset)
+#   usb   DFU with dfu-util          cube  STM32CubeProgrammer
+case "$1" in help|-h|--help) sed -n '2,4p' "$0"; exit 0;; esac
+cd "$(dirname "$0")" && make flash FLASH="${1:-swd}" USB="${2:-/dev/ttyUSB0}" RATE="${3:-115200}"
