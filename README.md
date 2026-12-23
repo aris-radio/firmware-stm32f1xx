@@ -2,7 +2,7 @@
 
 # firmware-stm32f1xx
 
-Firmware of the ARISR radio module for the prototype board: STM32F103 ("Blue Pill") and an SX1276 module such as the RFM95W.
+Firmware of the ARISR radio module for the prototype board: STM32F103 ("Blue Pill") and a module with an SX1276, such as the RFM95W, or an SX1262.
 
 The application, the radio driver and the pin map are in [`firmware-core`](https://github.com/aris-radio/firmware-core), the
 protocol in [`lib-protoarisr-c`](https://github.com/aris-radio/lib-protoarisr-c). This repository holds what belongs to
@@ -46,7 +46,7 @@ Wiring and first test: [FIRST-RADIO.md](https://github.com/aris-radio/documentat
 ## Status
 
 Compiles without warnings with GCC 9. The image has been run in Renode: two boards provision, find each other and exchange
-acknowledged, fragmented messages through a model of the SX1276. **It has not been run on a physical board yet**, and the
+acknowledged, fragmented messages through models of the SX1276 and the SX1262. **It has not been run on a physical board yet**, and the
 SPI slave port could not be emulated.
 
 Check the radio rules of your country before connecting an antenna.

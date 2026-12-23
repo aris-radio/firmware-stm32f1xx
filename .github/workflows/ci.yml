@@ -20,6 +20,7 @@ jobs:
           echo "00e113cdbd0f5354cf2f64bbe3f5a070d8958409542fca66e45ac97d982938c0  renode-1.16.1.linux-portable-dotnet.tar.gz" | sha256sum -c
           tar xzf renode-1.16.1.linux-portable-dotnet.tar.gz
           RENODE=$(echo $PWD/renode_1.16.1*/renode) firmware-core/emulation/run.sh f103 firmware-stm32f1xx/bin/*.elf
+          RENODE=$(echo $PWD/renode_1.16.1*/renode) firmware-core/emulation/run.sh f103 firmware-stm32f1xx/bin/*.elf sx1262
       - uses: actions/upload-artifact@v4
         with: { name: firmware-stm32f1xx, path: "firmware-stm32f1xx/bin/*.*" }
   release:                              # a tag such as v2.1.0 publishes what has just passed the tests
