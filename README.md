@@ -36,7 +36,7 @@ arisr send "hello"
 |---|---|
 | Longest message | 1024 bytes |
 | Nodes remembered | 24 |
-| Flash / RAM used | 31 KB / 18 KB of 64 / 20 KB |
+| Flash / RAM used | 33 KB / 18 KB of 64 / 20 KB |
 | Configuration store | last 2 KB of the first 64 KB |
 
 Wiring and first test: [FIRST-RADIO.md](https://github.com/aris-radio/documentation/blob/main/FIRST-RADIO.md). The radio works at 3.3 V only.
