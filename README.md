@@ -8,6 +8,8 @@ the chip: CMSIS, the ST HAL, memory layout and limits.
 
 ## Build and flash
 
+Compiled images are in [Releases](https://github.com/aris-radio/firmware-stm32f1xx/releases). To build it:
+
 ```bash
 ./BUILD.sh            # arm-none-eabi-gcc of this machine; "./BUILD.sh docker" needs only Docker
 ./FLASH.sh swd        # ST-Link. Also: uart, usb, cube
@@ -34,7 +36,7 @@ arisr send "hello"
 |---|---|
 | Longest message | 1024 bytes |
 | Nodes remembered | 24 |
-| Flash / RAM used | 29 KB / 17 KB of 64 / 20 KB |
+| Flash / RAM used | 31 KB / 18 KB of 64 / 20 KB |
 | Configuration store | last 2 KB of the first 64 KB |
 
 Wiring and first test: [FIRST-RADIO.md](https://github.com/aris-radio/documentation/blob/main/FIRST-RADIO.md). The radio works at 3.3 V only.
