@@ -1,6 +1,8 @@
+<p align="center"><a href="https://github.com/aris-radio"><img src="https://raw.githubusercontent.com/aris-radio/.github/main/brand/banner.svg" alt="ARIS Radio. One open language for every device." width="100%"></a></p>
+
 # firmware-stm32f1xx
 
-Firmware of the ARISR LoRa module for the prototype board: STM32F103 ("Blue Pill") and an SX1276 module such as the RFM95W.
+Firmware of the ARISR radio module for the prototype board: STM32F103 ("Blue Pill") and an SX1276 module such as the RFM95W.
 
 The application, the radio driver and the pin map are in [`firmware-core`](https://github.com/aris-radio/firmware-core), the
 protocol in [`lib-protoarisr-c`](https://github.com/aris-radio/lib-protoarisr-c). This repository holds what belongs to
