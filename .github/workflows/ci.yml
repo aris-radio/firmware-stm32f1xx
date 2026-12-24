@@ -2,6 +2,7 @@ name: CI
 on: [push, pull_request]
 jobs:
   build:
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name != github.repository    # not twice
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -12,6 +13,9 @@ jobs:
         with: { repository: aris-radio/lib-protoarisr-c, path: lib-protoarisr-c }
       - uses: actions/checkout@v4
         with: { repository: aris-radio/lib-arisr-c, path: lib-arisr-c }
+      - name: The branch with the same name, in the neighbours that have it
+        env: { BRANCH: '${{ github.head_ref || github.ref_name }}' }
+        run: for r in firmware-core lib-protoarisr-c lib-arisr-c; do if git -C $r fetch -q --depth 1 origin "refs/heads/$BRANCH"; then git -C $r checkout -q FETCH_HEAD; fi; git -C $r log -1 --format="$r %h %s"; done
       - run: sudo apt-get update && sudo apt-get install -y gcc-arm-none-eabi libnewlib-arm-none-eabi python3-serial
       - run: make -C firmware-stm32f1xx -j4
       - name: Two emulated boards
